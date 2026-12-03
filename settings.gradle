@@ -1,0 +1,17 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://jitpack.io' } // لو حبيت تضيف مكتبات من GitHub بعدين
+    }
+}
+rootProject.name = "GokuXStickWarrior" // غيرت الاسم عشان يبقى باسمك
+include ':app'

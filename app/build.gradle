@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.gokux.stickwarrior'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.gokux.stickwarrior"
+        minSdk 23
+        targetSdk 34
+        versionCode 2        // غيرناها لـ 2 عشان التحديث
+        versionName "2.0"    // الإصدار الجديد
+    }
+
+    buildTypes {
+        release {
+            // تحسين الأداء وتقليل الحجم
+            minifyEnabled true 
+            shrinkResources true 
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            // بناء سريع للتجربة
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    sourceSets {
+        main.kotlin.srcDirs += 'src/main/kotlin'
+    }
+    
+    // منع الأخطاء اللي ممكن توقف البناء
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    // مكتبة Kotlin الأساسية
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.9.24'
+}
